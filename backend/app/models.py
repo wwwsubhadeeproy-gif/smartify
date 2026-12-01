@@ -3,10 +3,19 @@ from sqlmodel import SQLModel, Field, Relationship
 from typing import List, Optional
 from enum import Enum
 
-class Exam(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
+class ExamBase(SQLModel):
     name: str
     exam_date: date
+
+class CreateExam(ExamBase):
+    pass
+
+class UpdateExam(SQLModel):
+    name: Optional[str] = None
+    exam_date: Optional[date] = None
+
+class Exam(ExamBase, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
     syllabus: List["Topic"] = Relationship(back_populates="exam")
 
 class Topic(SQLModel, table=True):
@@ -48,4 +57,3 @@ class Material(SQLModel, table=True):
 
     topic: Optional["Topic"] = Relationship(back_populates="materials")
 
-class CreateExam()
