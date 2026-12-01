@@ -47,3 +47,5 @@ class Material(SQLModel, table=True):
     indexed: bool = False            # has RAG chunked and embedded it yet?
 
     topic: Optional["Topic"] = Relationship(back_populates="materials")
+
+class CreateExam()
